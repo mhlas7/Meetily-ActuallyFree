@@ -3731,6 +3731,7 @@ dependencies = [
  "tracing-subscriber",
  "url",
  "uuid",
+ "webkit2gtk",
  "whatlang",
  "which 6.0.3",
  "whisper-rs",
