@@ -33,6 +33,8 @@ macro_rules! perf_trace {
 // Re-export async logging macros for external use (removed due to macro conflicts)
 
 // Declare audio module
+#[cfg(target_os = "linux")]
+mod linux_webview;
 pub mod analytics;
 pub mod api;
 pub mod app_update;
@@ -494,6 +496,11 @@ pub fn run() {
             #[cfg(windows)]
             onnx_runtime::initialize(_app.handle());
             log::info!("Application setup complete");
+
+            // Reload the main window if WebKit's web process dies, instead of
+            // leaving a frozen window while the backend keeps recording.
+            #[cfg(target_os = "linux")]
+            linux_webview::install_crash_recovery(_app.handle());
 
             // Initialize system tray
             if let Err(e) = tray::create_tray(_app.handle()) {
